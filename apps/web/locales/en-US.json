@@ -1865,7 +1865,19 @@
         "your_description_here_recall_information_with": "Your description here. Recall information with @",
         "your_question_here_recall_information_with": "Your question here. Recall information with @",
         "your_web_app": "Your web app",
-        "zip": "Zip"
+        "zip": "Zip",
+        "path_preview": "Path Preview",
+        "all_possible_paths": "All Possible Paths",
+        "select_a_question_to_see_path_preview": "Select a question or logic rule to see path preview",
+        "no_path_found": "No path found",
+        "path": "Path",
+        "issues_found": "Issues Found",
+        "issue_cycle": "Cycle Detected",
+        "issue_invalid_jump": "Invalid Jump Target",
+        "issue_missing_target": "Missing Jump Target",
+        "issue_unknown": "Unknown Issue",
+        "all_jump_targets": "All Jump Targets",
+        "path_reaches_ending": "This path reaches an ending"
       },
       "error_deleting_survey": "An error occurred while deleting survey",
       "filter": {
