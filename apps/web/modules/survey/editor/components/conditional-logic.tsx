@@ -7,13 +7,15 @@ import {
   ArrowUpIcon,
   CopyIcon,
   EllipsisVerticalIcon,
+  EyeIcon,
   PlusIcon,
   SplitIcon,
   TrashIcon,
 } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TSurveyBlock, TSurveyBlockLogic } from "@formbricks/types/surveys/blocks";
+import { PathPreview } from "@/modules/survey/editor/components/path-preview";
 import { TSurvey } from "@formbricks/types/surveys/types";
 import { duplicateLogicItem } from "@/lib/surveyLogic/utils";
 import { replaceHeadlineRecall } from "@/lib/utils/recall";
@@ -35,6 +37,7 @@ interface ConditionalLogicProps {
   localSurvey: TSurvey;
   blockIdx: number;
   block: TSurveyBlock;
+  selectedLanguageCode: string;
   updateBlockLogic: (blockIdx: number, logic: TSurveyBlockLogic[]) => void;
   updateBlockLogicFallback: (blockIdx: number, logicFallback: string | undefined) => void;
 }
@@ -43,10 +46,13 @@ export function ConditionalLogic({
   localSurvey,
   blockIdx,
   block,
+  selectedLanguageCode,
   updateBlockLogic,
   updateBlockLogicFallback,
 }: ConditionalLogicProps) {
   const { t } = useTranslation();
+  const [showPathPreview, setShowPathPreview] = useState(false);
+
   const transformedSurvey = useMemo(() => {
     let modifiedSurvey = replaceHeadlineRecall(localSurvey, "default");
     modifiedSurvey = replaceEndingCardHeadlineRecall(modifiedSurvey, "default");
@@ -213,7 +219,25 @@ export function ConditionalLogic({
           {t("environments.surveys.edit.add_logic")}
           <PlusIcon />
         </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant={showPathPreview ? "primary" : "secondary"}
+          onClick={() => setShowPathPreview(!showPathPreview)}>
+          <EyeIcon className="h-4 w-4" />
+          {t("environments.surveys.edit.path_preview")}
+        </Button>
       </div>
+
+      {showPathPreview && (
+        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <PathPreview
+            survey={transformedSurvey}
+            selectedLanguageCode={selectedLanguageCode}
+            startBlockId={block.id}
+          />
+        </div>
+      )}
     </div>
   );
 }
