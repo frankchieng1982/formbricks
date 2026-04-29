@@ -16,6 +16,7 @@ import {
   TSurveyOpenTextElement,
   TSurveyPictureSelectionElement,
 } from "@formbricks/types/surveys/elements";
+import { validateSurveyPaths } from "@formbricks/types/surveys/path-preview";
 import {
   TSurvey,
   TSurveyEndScreenCard,
@@ -300,6 +301,32 @@ export const isSurveyValid = (
   if (!hasValidSurveyClosedMessageHeading(survey)) {
     toast.error(t("environments.surveys.edit.survey_closed_message_heading_required"));
     return false;
+  }
+
+  const pathIssues = validateSurveyPaths(survey);
+  if (pathIssues.length > 0) {
+    const cycleIssues = pathIssues.filter((issue) => issue.type === "cycle");
+    const invalidJumpIssues = pathIssues.filter(
+      (issue) => issue.type === "invalidJump" || issue.type === "missingTarget"
+    );
+
+    if (cycleIssues.length > 0) {
+      toast.error(
+        t("environments.surveys.edit.issue_cycle") +
+          ": " +
+          cycleIssues.map((i) => i.message).join(", ")
+      );
+      return false;
+    }
+
+    if (invalidJumpIssues.length > 0) {
+      toast.error(
+        t("environments.surveys.edit.issue_invalid_jump") +
+          ": " +
+          invalidJumpIssues.map((i) => i.message).join(", ")
+      );
+      return false;
+    }
   }
 
   return true;

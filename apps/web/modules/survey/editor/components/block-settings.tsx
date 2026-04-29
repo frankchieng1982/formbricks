@@ -164,6 +164,7 @@ export const BlockSettings = ({
               localSurvey={localSurvey}
               block={block}
               blockIdx={blockIndex}
+              selectedLanguageCode={selectedLanguageCode}
               updateBlockLogic={updateBlockLogic}
               updateBlockLogicFallback={updateBlockLogicFallback}
             />
